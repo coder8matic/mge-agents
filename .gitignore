@@ -1,6 +1,13 @@
+# Secrets never go to git (they live in macOS Keychain)
 .env
-logs/*
-!logs/.gitkeep
+# Run logs contain customer names and amounts
+logs/
+.venv/
+.nalaganje/
 __pycache__/
 *.pyc
-backups/
+.DS_Store
+# VAT reports and XML contain financial data
+reports/
+artifacts/
+.edavki-chrome/

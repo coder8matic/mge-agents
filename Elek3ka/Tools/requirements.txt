@@ -1,0 +1,7 @@
+pydantic>=2
+google-api-python-client
+google-auth-oauthlib
+keyring
+openpyxl
+requests
+playwright
