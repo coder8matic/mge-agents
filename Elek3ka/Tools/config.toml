@@ -1,0 +1,41 @@
+# Elek3ka – Accounting (local)
+# NO secrets here. API keys and Google logins are in macOS Keychain (service "elek3ka-racuni").
+
+[company]
+# How the company appears on invoices – the AI uses this to tell company invoices from private ones.
+name = 'ELEK3KA SI d.o.o. (tudi "ELEK3KA SI, proizvodnja električne energije, d.o.o."), Smerdujeva ulica 14, 1000 Ljubljana, ID za DDV SI63148773'
+
+[drive]
+account = "elek3ka.si@gmail.com"              # owner of the Accounting folder
+root_id = "1FyfQcb85BNqPfsIEcaeFJ5_lSrOAGSmS"  # Elek3ka/Accounting
+invoices = "Invoices"     # issued invoices (Odoo)
+bills = "Bills"           # received invoices
+statements = "Statements" # bank statements
+other = "Other"           # receipts, PREVERI_ (to review)
+
+# Mailboxes that are checked (read-only). The query uses Gmail search syntax.
+[[gmail]]
+account = "matic.grebenc@gmail.com"   # matic@elek3ka.si also arrives here
+query = "has:attachment filename:pdf -in:sent -in:chats"
+
+[[gmail]]
+account = "coder8matic@gmail.com"     # Anthropic invoices
+query = "from:(anthropic.com OR stripe.com) has:attachment filename:pdf"
+
+[collect]
+days_back = 3          # each run checks the last 3 days (already processed emails are skipped)
+month_by = "received"  # "received" = month of the email, "invoice" = month of the invoice date
+
+[ai]
+model = "claude-opus-5-5"   # runs on the subscription (claude -p); uses fewer limits: "claude-haiku-5-5"
+effort = "low"
+threshold = 0.8             # below the threshold -> Other/PREVERI_...
+max_per_run = 30            # at most this many PDFs per run
+max_pdf_mb = 8
+timeout_s = 180             # at most this many seconds per PDF
+
+[odoo]
+url = "https://elek3ka.odoo.com"
+db = "elek3ka"
+login = "elek3ka.si@gmail.com"
+upload_bills = false        # true = also upload received invoices to Odoo as drafts (test first)

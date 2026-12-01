@@ -1,0 +1,16 @@
+# Monthly invoicing: source of truth.
+# Customer and product names must match Odoo EXACTLY (exact match, not partial).
+# {period} is replaced with the Slovenian month and year, e.g. "oktober 2026".
+# Product names and descriptions are customer-facing invoice text, so they stay in Slovenian.
+
+[[customer]]
+partner = "Primer d.o.o."
+items = [
+  { product = "Mesečno vzdrževanje", quantity = 1, price_unit = 450.00, description = "Vzdrževanje sistema za {period}" },
+]
+
+[[customer]]
+partner = "Druga stranka d.o.o."
+items = [
+  { product = "Svetovanje", quantity = 8, price_unit = 75.00, description = "Svetovalne ure za {period}" },
+]

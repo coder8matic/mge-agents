@@ -1,0 +1,24 @@
+# Volare – monthly invoicing and VAT reports (local)
+# NO secrets here. The Odoo API key is in macOS Keychain (service "mge-volare").
+
+[odoo]
+url = "https://volare.odoo.com"
+db = "volare"
+# company_id = 1          # only if the Odoo database has several companies
+lang = "sl_SI"            # language used to match product names in customers.toml
+
+[invoicing]
+tag_prefix = "AUTO"       # stored in 'Source Document' as "AUTO 2026-10"; one invoice per customer per period
+anomaly_pct = 20          # flag when the amount differs from the previous month by more than this
+
+[company]
+tax_number = "72332417"   # Volare's 8-digit Slovenian tax number (davčna številka) – used in the eDavki XML header
+taxpayer_type = "SP"      # PO = legal entity, SP = sole trader, FO = individual
+
+[contact]                 # optional, shown on DDV-O / RP-O
+name = ""
+phone = ""
+responsible_person = ""   # RP-O: responsible person
+
+[vat]
+atypical = true           # atypical taxpayer: no input VAT deduction (DDV-O fields 41–43 are always 0)
